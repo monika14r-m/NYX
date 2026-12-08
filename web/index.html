@@ -135,7 +135,17 @@
                             Reset
                         </button>
                     </div>
-                    <input type="file" id="fileInput" accept="image/*" style="display: none;"></div>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    
+                    <!-- Palm Detection Indicator -->
+                    <div id="palmDetection" class="palm-detection">
+                        <i class="fas fa-hand-paper"></i>
+                        <p>Show your palm to start 3-second timer</p>
+                        <div class="palm-status">
+                            <div class="palm-indicator"></div>
+                            <span id="palmStatus">Looking for palm...</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div id="stripSelector" class="control-panel">

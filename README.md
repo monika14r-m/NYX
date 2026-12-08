@@ -1,37 +1,54 @@
-# Nyx 📸
+# NYX
 
-Capture together. Share instantly
+**Capture together. Keep every perspective.**
 
-Nyx is a real-time collaborative photo-sharing platform that lets groups instantly share memories as they happen.
+NYX is a collaborative event photo platform. Its first web experience combines a browser-based photo studio with the foundations for private, event-based sharing.
 
-Whether you're on a college trip, at a farewell, hackathon, wedding, birthday, or any group event, every photo captured through Nyx is automatically synced to a shared event gallery—so everyone has every moment without asking for photos later.
+## Web Studio
 
-## ✨ Core Idea
+The `web/` app brings the former SayCheeze photo booth into NYX and provides:
+- Camera capture and local image upload
+- Single-photo and three-frame photo-strip layouts
+- Cinematic, creative and vintage effects
+- Polaroid-style frames, captions and typography
+- Sticker placement, undo and clear controls
+- Downloadable PNG exports
+- Responsive dark studio workspace
 
-Sharing photos after an event is often slow and fragmented. Pictures end up scattered across different phones, messaging apps, and cloud drives.
+**Privacy and current scope:** Studio edits run locally in the browser. Photos are not uploaded to a NYX event gallery yet. The download action exports the finished image to the user's device.
 
-Nyx solves this by creating a live, shared space where every participant contributes automatically. Capture a photo, and it appears for everyone in the event within seconds.
+## PixelRestore image restoration
 
-## 🚀 Core Features
+The `tools/pixelrestore/` module brings the former Visual Artifact Removal project into NYX as **PixelRestore**. It contains:
+- OpenCV denoising, deblocking, sharpening and mask-based inpainting
+- Optional user-supplied ONNX super-resolution and inpainting models
+- Streamlit before/after workspace and PNG/ZIP export
+- CLI batch processing and PSNR/SSIM metrics
+- Synthetic-image tests; pretrained model weights are not bundled
 
-* 📸 Instant photo sharing
-* 👥 Event-based shared spaces
-* 🖼️ Live shared gallery with everyone's photos
-* 👤 Individual galleries for each participant
-* ☁️ Automatic cloud synchronization
-* 🔄 Offline upload queue
-* 🔒 Private events with invite codes or QR codes
+Run it from the module directory with `pip install -r requirements-dev.txt`, optionally install `requirements-ui.txt`, then `streamlit run app.py`. See [PixelRestore documentation](tools/pixelrestore/README.md).
 
-## 🛠️ Tech Stack
+PixelRestore is a local Python tool today; it is not yet hosted inside the static NYX web studio. The migration preserves the source code and gives it a single repository home without claiming a deployed integration.
 
-* **Android:** Kotlin, Jetpack Compose
-* **Backend:** Go, REST APIs, WebSockets
-* **Database:** PostgreSQL, Redis
-* **Storage:** AWS S3
-* **DevOps:** Docker, Kubernetes, Jenkins
+## Event platform foundation
 
-## 🎯 Vision
+The Go API prototype provides event creation, invite-code joining and participant-scoped event reads. The current JSON store and participant token are prototype-grade; production authentication, durable database storage, photo uploads, live gallery updates and deployment hardening are not yet complete.
 
-Nyx aims to make group photo sharing effortless. Instead of spending time collecting pictures after an event, everyone enjoys a live, collaborative gallery where every memory is shared instantly.
+## Run the NYX web studio locally
 
-**One event. One gallery. Every perspective.**
+Serve the `web/` directory with any static web server. Camera access requires HTTPS or localhost.
+
+Run the Go API with:
+
+```bash
+go run ./cmd/nyx
+```
+
+See [API workflow](docs/workflow.md), [architecture](docs/architecture.md) and [feature status](docs/features.md).
+
+## Roadmap
+
+1. Connect studio exports to private NYX event uploads.
+2. Add participant identity and invite/QR join flows.
+3. Add a shared event gallery with real-time updates.
+4. Add durable object storage and production authentication.
