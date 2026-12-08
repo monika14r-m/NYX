@@ -1,37 +1,82 @@
-# Nyx 📸
+# Nyx
 
-Capture together. Share instantly
+**Capture together. Share instantly.**
 
-Nyx is a real-time collaborative photo-sharing platform that lets groups instantly share memories as they happen.
+NYX is a collaborative event-photo platform in active development. Its goal is to let a group create one private event space, join with an invite code, and contribute photos to a shared live gallery.
 
-Whether you're on a college trip, at a farewell, hackathon, wedding, birthday, or any group event, every photo captured through Nyx is automatically synced to a shared event gallery—so everyone has every moment without asking for photos later.
+> **Project status:** backend foundation in progress. The current branch implements event creation, invite-code joining, participant-scoped event reads, JSON-file persistence, and automated Go checks. Photo uploads, live gallery updates, mobile clients, and cloud deployment are not implemented yet.
 
-## ✨ Core Idea
+## Current implementation
 
-Sharing photos after an event is often slow and fragmented. Pictures end up scattered across different phones, messaging apps, and cloud drives.
+- Create an event with a name and creator display name.
+- Generate a unique event ID, invite code, and participant token.
+- Join an event using its invite code.
+- Read event details only when presenting a valid participant token.
+- Persist event and participant records to a local JSON data file.
+- Run formatting, unit tests, and static analysis in GitHub Actions.
 
-Nyx solves this by creating a live, shared space where every participant contributes automatically. Capture a photo, and it appears for everyone in the event within seconds.
+## Run locally
 
-## 🚀 Core Features
+Requires Go 1.23 or later.
 
-* 📸 Instant photo sharing
-* 👥 Event-based shared spaces
-* 🖼️ Live shared gallery with everyone's photos
-* 👤 Individual galleries for each participant
-* ☁️ Automatic cloud synchronization
-* 🔄 Offline upload queue
-* 🔒 Private events with invite codes or QR codes
+```bash
+go test ./...
+go run ./cmd/nyx
+```
 
-## 🛠️ Tech Stack
+The API listens on `:8080` by default. Set `NYX_ADDR` to change the bind address and `NYX_DATA_FILE` to change the persistence file.
 
-* **Android:** Kotlin, Jetpack Compose
-* **Backend:** Go, REST APIs, WebSockets
-* **Database:** PostgreSQL, Redis
-* **Storage:** AWS S3
-* **DevOps:** Docker, Kubernetes, Jenkins
+## API (current)
 
-## 🎯 Vision
+### Health check
 
-Nyx aims to make group photo sharing effortless. Instead of spending time collecting pictures after an event, everyone enjoys a live, collaborative gallery where every memory is shared instantly.
+`GET /healthz`
+
+### Create an event
+
+`POST /api/v1/events`
+
+```json
+{
+  "name": "College farewell",
+  "createdBy": "Asha"
+}
+```
+
+The response contains the event and the creator's `participantId`. Keep this token private.
+
+### Join an event
+
+`POST /api/v1/events/join`
+
+```json
+{
+  "inviteCode": "A1B2C3D4",
+  "displayName": "Mira"
+}
+```
+
+The response contains the event and the new participant's `participantId`.
+
+### Read event details
+
+`GET /api/v1/events/{eventId}`
+
+Send the participant token in the `X-Nyx-Participant` header. Participant tokens are not returned in event-read responses.
+
+## Development roadmap
+
+1. **Backend hardening:** database-backed persistence, migrations, stronger participant/session authentication, invite-code abuse controls, structured logging, and API contract tests.
+2. **Photo pipeline:** validated image uploads, size limits, safe storage abstraction, metadata, thumbnails, and participant ownership.
+3. **Live gallery:** event-scoped real-time updates with reconnect handling and delivery tests.
+4. **Web client:** responsive event creation/join flow, upload queue, gallery, participant filters, and accessibility.
+5. **Production readiness:** deployment configuration, observability, backups, privacy controls, rate limits, security review, and load testing.
+6. **Mobile client:** only after the API and web experience are stable.
+
+## Security and scope notes
+
+This is an early development build, not a production-ready service. The participant token is a prototype access mechanism, not a substitute for a complete identity and session system. The JSON-file store is intended for local development and single-instance testing; it is not suitable for concurrent multi-instance deployment. Do not use sensitive or private event photos in a public deployment.
+
+## Product principle
 
 **One event. One gallery. Every perspective.**
