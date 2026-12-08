@@ -18,6 +18,9 @@ let bottomAreaOnly = false;
 let canvas, ctx;
 let isStripMode = false;
 let currentEffectCategory = 'cinematic';
+let brightness = 100;
+let contrast = 100;
+let saturation = 100;
 
 // Effects and Frames Data
 const effects = {
@@ -187,6 +190,20 @@ function setupEventListeners() {
         currentTextColor = e.target.value;
         drawCanvas();
     });
+
+    // Image adjustments
+    [['contrastSlider','contrastValue','contrast'],['brightnessSlider','brightnessValue','brightness'],['saturationSlider','saturationValue','saturation']].forEach(([sliderId,valueId,stateKey]) => {
+        const slider = document.getElementById(sliderId);
+        const value = document.getElementById(valueId);
+        slider?.addEventListener('input', event => {
+            const next = Number(event.target.value);
+            if (stateKey === 'contrast') contrast = next;
+            if (stateKey === 'brightness') brightness = next;
+            if (stateKey === 'saturation') saturation = next;
+            if (value) value.textContent = next + '%';
+            drawCanvas();
+        });
+    });
     
     // Download button
     document.getElementById('downloadBtn').addEventListener('click', downloadImage);
@@ -345,6 +362,13 @@ function resetEditor() {
     stickers = [];
     stickerHistory = [];
     currentFrame = 'classic-white';
+    brightness = 100; contrast = 100; saturation = 100;
+    [['contrastSlider','contrastValue'],['brightnessSlider','brightnessValue'],['saturationSlider','saturationValue']].forEach(([sliderId,valueId]) => {
+        const slider = document.getElementById(sliderId);
+        const value = document.getElementById(valueId);
+        if (slider) slider.value = 100;
+        if (value) value.textContent = '100%';
+    });
     const caption = document.getElementById('captionInput');
     if (caption) caption.value = '';
     const video = document.getElementById('videoPreview');
@@ -878,7 +902,10 @@ function drawImageToFit(imageSource, x, y, width, height) {
         drawY = y - (drawHeight - height) / 2;
     }
     
+    ctx.save();
+    ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
     ctx.drawImage(image, drawX, drawY, drawWidth, drawHeight);
+    ctx.restore();
 }
 
 function drawCaption() {
