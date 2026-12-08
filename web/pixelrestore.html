@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PixelRestore is NYX's image restoration toolkit for denoising, deblocking, inpainting, enhancement and optional ONNX restoration.">
+  <title>PixelRestore · NYX Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color:#172b35;background:#f5f7f8;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit}
+    .top{height:68px;background:#fff;border-bottom:1px solid #e5eaed;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1120px)/2))}
+    .brand{font-weight:800;letter-spacing:-.04em;font-size:21px;text-decoration:none}.brand span{color:#65747d;font-weight:500}
+    .back{font-size:13px;text-decoration:none;color:#53636d;font-weight:600}
+    main{max-width:1120px;margin:0 auto;padding:72px 24px 90px}
+    .eyebrow{color:#167a65;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    h1{font-size:clamp(38px,7vw,64px);line-height:1.04;letter-spacing:-.065em;max-width:760px;margin:18px 0}
+    .lead{font-size:17px;line-height:1.75;color:#61717b;max-width:720px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:42px 0}
+    .card{background:#fff;border:1px solid #e3e9ec;border-radius:18px;padding:22px;min-height:160px}
+    .icon{font-size:23px}.card h2{font-size:16px;margin:14px 0 8px}.card p{font-size:13px;line-height:1.65;color:#6b7a83;margin:0}
+    .setup{background:#102b2b;color:#eaf5f1;border-radius:20px;padding:28px;margin-top:28px}
+    .setup h2{font-size:22px;margin:0 0 10px}.setup p{color:#b8cbc5;line-height:1.7;font-size:14px}
+    pre{overflow:auto;background:#071d1d;border:1px solid #284341;border-radius:12px;padding:18px;color:#d5eee6;font-size:13px;line-height:1.7}
+    .note{margin-top:20px;padding:16px 18px;border-left:3px solid #d39a3d;background:#fff8eb;color:#795c2a;font-size:13px;line-height:1.65}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;padding:12px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700}.primary{background:#167a65;color:white}.secondary{border:1px solid #d4dfe2;background:#fff}
+    footer{padding:26px;text-align:center;color:#85929a;font-size:12px}
+    @media(max-width:760px){main{padding-top:48px}.grid{grid-template-columns:1fr}.top{padding:0 18px}.card{min-height:0}}
+  </style>
+</head>
+<body>
+  <header class="top"><a class="brand" href="index.html">NYX <span>/ Tools</span></a><a class="back" href="index.html">← Back to Studio</a></header>
+  <main>
+    <div class="eyebrow">NYX · Image toolkit</div>
+    <h1>Restore the image. Keep the original.</h1>
+    <p class="lead">PixelRestore is NYX's image-restoration workspace for reducing noise and compression artifacts, repairing selected regions, enhancing detail and processing batches. It is designed for transparent, reversible workflows—not miracle reconstruction.</p>
+    <section class="grid" aria-label="PixelRestore capabilities">
+      <article class="card"><div class="icon">◌</div><h2>Denoise & deblock</h2><p>Reduce sensor noise and mild block artifacts with adjustable OpenCV filters.</p></article>
+      <article class="card"><div class="icon">✳</div><h2>Repair selected areas</h2><p>Use an explicit mask with classical inpainting or a compatible user-supplied ONNX model.</p></article>
+      <article class="card"><div class="icon">↗</div><h2>Enhance & upscale</h2><p>Apply restrained sharpening or run compatible ONNX super-resolution models.</p></article>
+      <article class="card"><div class="icon">▦</div><h2>Batch processing</h2><p>Process multiple images and export the results together as a ZIP archive.</p></article>
+      <article class="card"><div class="icon">⌁</div><h2>Before / after checks</h2><p>Compare results and calculate PSNR / SSIM when a clean reference image is available.</p></article>
+      <article class="card"><div class="icon">⌘</div><h2>CLI + Python API</h2><p>Use the same restoration pipeline from scripts, command line workflows and the local UI.</p></article>
+    </section>
+    <section class="setup">
+      <h2>Run PixelRestore locally</h2>
+      <p>The complete Python restoration engine and Streamlit interface are included in this NYX repository. Start it locally with Python 3.10 or newer:</p>
+      <pre>cd tools/pixelrestore
+python -m venv .venv
+
+# Windows
+.venv\\Scripts\\activate
+
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements-dev.txt
+pip install -r requirements-ui.txt
+streamlit run app.py</pre>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/monika14r-m/NYX/tree/main/tools/pixelrestore">View PixelRestore source</a>
+        <a class="btn secondary" href="https://github.com/monika14r-m/NYX/blob/main/tools/pixelrestore/README.md">Read setup & model guide</a>
+      </div>
+      <div class="note"><strong>Deployment status:</strong> The PixelRestore engine is migrated into the NYX repository, but its Python/Streamlit runtime is not hosted by the static NYX Pages site. This page is the module entry point and setup guide; it does not pretend the restoration backend is already online.</div>
+    </section>
+  </main>
+  <footer>NYX · Studio and image tools · Keep your original files before restoration.</footer>
+</body>
+</html>
