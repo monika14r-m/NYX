@@ -6,7 +6,7 @@ NYX is a collaborative event photo platform. Its first web experience combines a
 
 ## Web Studio
 
-The `web/` app brings the former SayCheeze photo booth into NYX and provides:
+The `web/` app consolidates and improves the former SayCheeze photo booth as NYX Studio. Its original photo-editing workflow is preserved and expanded with browser-side adjustments, a responsive workspace and clearer privacy messaging. It provides:
 - Camera capture and local image upload
 - Single-photo and three-frame photo-strip layouts
 - Cinematic, creative and vintage effects
@@ -19,7 +19,7 @@ The `web/` app brings the former SayCheeze photo booth into NYX and provides:
 
 ## PixelRestore image restoration
 
-The `tools/pixelrestore/` module brings the former Visual Artifact Removal project into NYX as **PixelRestore**. It contains:
+The complete source tree from the former Visual Artifact Removal project is consolidated under `tools/pixelrestore/` as **PixelRestore**, including its app, CLI, core processing modules, optional ONNX adapters, tests, requirements, license and CI. It contains:
 - OpenCV denoising, deblocking, sharpening and mask-based inpainting
 - Optional user-supplied ONNX super-resolution and inpainting models
 - Streamlit before/after workspace and PNG/ZIP export
@@ -28,7 +28,7 @@ The `tools/pixelrestore/` module brings the former Visual Artifact Removal proje
 
 Run it from the module directory with `pip install -r requirements-dev.txt`, optionally install `requirements-ui.txt`, then `streamlit run app.py`. See [PixelRestore documentation](tools/pixelrestore/README.md).
 
-PixelRestore is a local Python tool today; it is not yet hosted inside the static NYX web studio. The migration preserves the source code and gives it a single repository home without claiming a deployed integration.
+The NYX Studio includes a PixelRestore entry page at `web/pixelrestore.html`. The Python/Streamlit engine still runs locally and is not hosted by the static Pages site; the entry page states this clearly and links to the source and setup guide.
 
 ## Event platform foundation
 
