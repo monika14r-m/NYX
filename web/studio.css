@@ -1029,6 +1029,12 @@ body {
 }
 
 /* NYX Studio interface refresh */
+[data-theme="light"]{--bg-primary:#f4f5f8;--bg-secondary:#ffffff;--bg-tertiary:#eef0f5;--bg-quaternary:#e2e5ec;--text-primary:#20232d;--text-secondary:#454b58;--text-muted:#737b89;--border:rgba(20,25,40,.12);--shadow:rgba(0,0,0,.08);--glass-bg:#fff;--glass-border:rgba(20,25,40,.1)}
+[data-theme="light"] body{background:#f4f5f8;color:#20232d}
+[data-theme="light"] .control-panel,[data-theme="light"] .canvas-container{background:#fff;border-color:#e1e4eb}
+[data-theme="light"] .btn-outline,[data-theme="light"] .layout-btn,[data-theme="light"] .effect-option,[data-theme="light"] .frame-option,[data-theme="light"] .sticker-option,[data-theme="light"] .strip-slot,[data-theme="light"] .caption-input,[data-theme="light"] .font-select{background:#f5f6f9;color:#343b48;border-color:#e0e3e9}
+[data-theme="light"] .panel-title,[data-theme="light"] .effect-name,[data-theme="light"] .frame-name{color:#414957}
+
 :root{--bg-primary:#101116;--bg-secondary:#171920;--bg-tertiary:#1e222c;--bg-quaternary:#292e3a;--text-primary:#f4f5f7;--text-secondary:#c3c8d1;--text-muted:#9299a7;--accent-primary:#8b83ff;--accent-secondary:#7068e8;--accent-gradient:#766df0;--border:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.24);--glass-bg:#171920;--glass-border:rgba(255,255,255,.08)}
 body{background:#101116;color:var(--text-primary);font-family:Inter,system-ui,sans-serif;line-height:1.5}
 .glass-morphism{background:rgba(20,22,29,.96);backdrop-filter:blur(16px);border:0;border-bottom:1px solid var(--border);box-shadow:none}
