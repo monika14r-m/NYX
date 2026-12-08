@@ -1,7 +1,6 @@
 package main
 
 import (
-	"encoding/json"
 	"log"
 	"net/http"
 	"os"
@@ -36,5 +35,3 @@ func main() {
 	log.Printf("NYX API listening on %s", addr)
 	log.Fatal(server.ListenAndServe())
 }
-
-var _ = json.Valid
