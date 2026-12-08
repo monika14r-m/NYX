@@ -17,11 +17,24 @@ The `web/` app brings the former SayCheeze photo booth into NYX and provides:
 
 **Privacy and current scope:** Studio edits run locally in the browser. Photos are not uploaded to a NYX event gallery yet. The download action exports the finished image to the user's device.
 
+## PixelRestore image restoration
+
+The `tools/pixelrestore/` module brings the former Visual Artifact Removal project into NYX as **PixelRestore**. It contains:
+- OpenCV denoising, deblocking, sharpening and mask-based inpainting
+- Optional user-supplied ONNX super-resolution and inpainting models
+- Streamlit before/after workspace and PNG/ZIP export
+- CLI batch processing and PSNR/SSIM metrics
+- Synthetic-image tests; pretrained model weights are not bundled
+
+Run it from the module directory with `pip install -r requirements-dev.txt`, optionally install `requirements-ui.txt`, then `streamlit run app.py`. See [PixelRestore documentation](tools/pixelrestore/README.md).
+
+PixelRestore is a local Python tool today; it is not yet hosted inside the static NYX web studio. The migration preserves the source code and gives it a single repository home without claiming a deployed integration.
+
 ## Event platform foundation
 
 The Go API prototype provides event creation, invite-code joining and participant-scoped event reads. The current JSON store and participant token are prototype-grade; production authentication, durable database storage, photo uploads, live gallery updates and deployment hardening are not yet complete.
 
-## Run locally
+## Run the NYX web studio locally
 
 Serve the `web/` directory with any static web server. Camera access requires HTTPS or localhost.
 
