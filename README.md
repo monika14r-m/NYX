@@ -34,6 +34,16 @@ PixelRestore is a local Python tool today; it is not yet hosted inside the stati
 
 The Go API prototype provides event creation, invite-code joining and participant-scoped event reads. The current JSON store and participant token are prototype-grade; production authentication, durable database storage, photo uploads, live gallery updates and deployment hardening are not yet complete.
 
+## Publish the NYX web studio
+
+The static site is ready for GitHub Pages, but Pages must be enabled once in the repository settings:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, set the source to **GitHub Actions**.
+3. Re-run the **Deploy NYX Studio** workflow from the Actions tab.
+
+The deployment workflow checks the studio JavaScript and publishes the contents of `web/`. Until the Pages setting is enabled and a deployment succeeds, do not treat the new entry page as publicly live.
+
 ## Run the NYX web studio locally
 
 Serve the `web/` directory with any static web server. Camera access requires HTTPS or localhost.
