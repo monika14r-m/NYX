@@ -7,7 +7,9 @@ import (
 	"strings"
 )
 
-type Handler struct { store *Store }
+type Handler struct {
+	store *Store
+}
 
 func NewHandler(store *Store) http.Handler {
 	return &Handler{store: store}
@@ -15,6 +17,7 @@ func NewHandler(store *Store) http.Handler {
 
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+
 	switch {
 	case r.Method == http.MethodGet && r.URL.Path == "/healthz":
 		writeJSON(w, http.StatusOK, map[string]string{"status": "ok", "service": "nyx-api"})
@@ -34,14 +37,18 @@ func (h *Handler) createEvent(w http.ResponseWriter, r *http.Request) {
 		Name      string `json:"name"`
 		CreatedBy string `json:"createdBy"`
 	}
-	if !decodeJSON(w, r, &input) { return }
+	if !decodeJSON(w, r, &input) {
+		return
+	}
+
 	event, participantID, err := h.store.CreateEvent(input.Name, input.CreatedBy)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
+
 	writeJSON(w, http.StatusCreated, map[string]any{
-		"event": event,
+		"event":         event,
 		"participantId": participantID,
 	})
 }
@@ -51,7 +58,10 @@ func (h *Handler) joinEvent(w http.ResponseWriter, r *http.Request) {
 		InviteCode  string `json:"inviteCode"`
 		DisplayName string `json:"displayName"`
 	}
-	if !decodeJSON(w, r, &input) { return }
+	if !decodeJSON(w, r, &input) {
+		return
+	}
+
 	event, participantID, err := h.store.JoinEvent(input.InviteCode, input.DisplayName)
 	if errors.Is(err, ErrNotFound) {
 		writeError(w, http.StatusNotFound, "event not found")
@@ -61,8 +71,9 @@ func (h *Handler) joinEvent(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
+
 	writeJSON(w, http.StatusOK, map[string]any{
-		"event": event,
+		"event":         event,
 		"participantId": participantID,
 	})
 }
@@ -73,24 +84,30 @@ func (h *Handler) getEvent(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "event not found")
 		return
 	}
+
 	participantID := r.Header.Get("X-Nyx-Participant")
 	if participantID == "" {
 		writeError(w, http.StatusUnauthorized, "participant token required")
 		return
 	}
+
 	event, err := h.store.GetEvent(id, participantID)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "event not found")
 		return
 	}
+
 	// Never expose participant tokens to other members.
-	for i := range event.Participants { event.Participants[i].ID = "" }
+	for i := range event.Participants {
+		event.Participants[i].ID = ""
+	}
 	writeJSON(w, http.StatusOK, event)
 }
 
 func decodeJSON(w http.ResponseWriter, r *http.Request, target any) bool {
 	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	defer r.Body.Close()
+
 	decoder := json.NewDecoder(r.Body)
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(target); err != nil {
