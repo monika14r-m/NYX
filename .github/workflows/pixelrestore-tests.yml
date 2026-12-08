@@ -1,0 +1,36 @@
+name: PixelRestore tests
+
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths:
+      - "tools/pixelrestore/**"
+      - ".github/workflows/pixelrestore-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/pixelrestore/**"
+      - ".github/workflows/pixelrestore-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/pixelrestore
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tools/pixelrestore/requirements-dev.txt
+      - name: Install test dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Run restoration tests
+        run: pytest -q
+      - name: Compile Streamlit app
+        run: python -m py_compile app.py
