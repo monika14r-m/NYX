@@ -24,8 +24,7 @@ Other features include grayscale/BGR/BGRA handling, PNG/JPEG/BMP/TIFF/WebP image
 Python 3.10+ is recommended.
 
 ~~~bash
-git clone https://github.com/monika14r-m/Visual-Artifact-Removal.git
-cd Visual-Artifact-Removal
+cd NYX/tools/pixelrestore
 python -m venv .venv
 ~~~
 
