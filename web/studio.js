@@ -152,13 +152,9 @@ function setupEventListeners() {
     setupDragAndDrop();
     
     // Layout controls
-    document.querySelectorAll('input[name="layout"]').forEach(radio => {
-        radio.addEventListener('change', (e) => {
-            currentLayout = e.target.value;
-            updateLayoutUI();
-            drawCanvas();
-        });
-    });
+    document.getElementById('singleMode')?.addEventListener('click', () => setLayout('single'));
+    document.getElementById('stripMode')?.addEventListener('click', () => setLayout('strip'));
+    document.getElementById('resetBtn')?.addEventListener('click', resetEditor);
     
     // Effect category buttons
     document.querySelectorAll('.effect-category-btn').forEach(btn => {
@@ -317,24 +313,51 @@ function updateTheme() {
     localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
 }
 
+function setLayout(mode) {
+    currentLayout = mode === 'strip' ? 'strip' : 'single';
+    updateLayoutUI();
+    drawCanvas();
+}
+
 function updateLayoutUI() {
-    const layoutOptions = document.querySelectorAll('.layout-option');
-    layoutOptions.forEach(option => {
-        option.classList.remove('active');
-        if (option.querySelector('input').value === currentLayout) {
-            option.classList.add('active');
-        }
-    });
-    
-    // Show/hide strip selector
+    document.getElementById('singleMode')?.classList.toggle('active', currentLayout === 'single');
+    document.getElementById('stripMode')?.classList.toggle('active', currentLayout === 'strip');
     const stripSelector = document.getElementById('stripSelector');
-    if (currentLayout === 'strip') {
-        stripSelector.classList.add('active');
-        isStripMode = true;
-    } else {
-        stripSelector.classList.remove('active');
-        isStripMode = false;
+    if (stripSelector) stripSelector.classList.toggle('active', currentLayout === 'strip');
+    const stripContainer = document.getElementById('stripContainer');
+    if (stripContainer) stripContainer.classList.toggle('hidden', currentLayout !== 'strip');
+    const singleCanvas = document.getElementById('polaroidCanvas');
+    if (singleCanvas) singleCanvas.classList.toggle('hidden', currentLayout === 'strip');
+    isStripMode = currentLayout === 'strip';
+}
+
+function resetEditor() {
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = null;
     }
+    currentImage = null;
+    stripImages = [null, null, null];
+    activeStripSlot = 0;
+    currentLayout = 'single';
+    selectedEffects = [];
+    currentCaption = '';
+    stickers = [];
+    stickerHistory = [];
+    currentFrame = 'classic-white';
+    const caption = document.getElementById('captionInput');
+    if (caption) caption.value = '';
+    const video = document.getElementById('videoPreview');
+    if (video) { video.pause(); video.srcObject = null; video.classList.remove('active'); }
+    document.getElementById('uploadOverlay')?.classList.remove('hidden');
+    document.getElementById('capturePhoto')?.setAttribute('disabled', 'disabled');
+    document.getElementById('captureStrip')?.setAttribute('disabled', 'disabled');
+    renderEffects();
+    renderFrames();
+    renderStickers();
+    updateLayoutUI();
+    drawCanvas();
+    showToast('Studio reset', 'success');
 }
 
 function selectStripSlot(slotIndex) {
@@ -1270,11 +1293,17 @@ function hslToRgb(h, s, l) {
 }
 
 function downloadImage() {
+    const exportCanvas = currentLayout === 'strip'
+        ? document.getElementById('stripCanvas')
+        : canvas;
+    if (!exportCanvas) {
+        showToast('Nothing to export yet', 'error');
+        return;
+    }
     const link = document.createElement('a');
-    link.download = `nyx-${Date.now()}.png`;
-    link.href = canvas.toDataURL();
+    link.download = `nyx-${currentLayout}-${Date.now()}.png`;
+    link.href = exportCanvas.toDataURL('image/png');
     link.click();
-    
     showToast('Image downloaded successfully!', 'success');
 }
 
